@@ -1,0 +1,586 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Summer 2027 Internship Tracker</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f8;color:#17243a;font:16px/1.55 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:24px}header{background:#132745;color:white;border-radius:24px;padding:clamp(24px,6vw,64px);margin-bottom:24px}h1{font-size:clamp(34px,6vw,64px);line-height:1.04;margin:8px 0 16px;letter-spacing:-.055em}h2,h3,p{margin:0 0 10px}header p{color:#d1e5ff}.tag{font-weight:700;color:#27538a}.grid{display:grid;grid-template-columns:2fr 1fr;gap:22px}.panel,article{background:white;padding:22px;border-radius:16px;margin-bottom:14px;border:1px solid #d8e2ee} .open{border-left:5px solid #278161}.history{border-left:5px solid #8797ad}a{color:#174f99;font-weight:650}nav{margin-bottom:18px;display:flex;gap:18px}.fields{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}input,select,textarea,button{font:inherit;padding:8px 10px;border:1px solid #9aaec5;border-radius:8px;background:white;color:inherit;max-width:100%}textarea{width:100%;margin-top:6px}button{background:#163d70;color:white;cursor:pointer}details{margin-top:14px}summary{cursor:pointer;font-weight:650}small{font-size:.875rem}label{display:block}ol,ul{padding-left:22px}li{margin-bottom:9px}@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:14px}}
+header{position:relative}.backup-actions{position:absolute;right:24px;top:16px;display:flex;gap:8px}.backup-actions button{border-color:#9aaec5}.backup-status{margin-top:10px}.overdue{display:inline-block;background:#fce8e8;color:#8c1d24;border-radius:6px;padding:2px 8px;font-size:.875rem;font-weight:700}.overdue[hidden]{display:none}@media(max-width:760px){.backup-actions{position:static;flex-wrap:wrap;margin-bottom:16px}}
+.progress-summary{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 14px;margin:12px 0;background:white;border:1px solid #d8e2ee;border-radius:12px;color:#27538a}.archive-toggle{margin:12px 0}.archive-action{margin-top:14px}
+.job-tag{display:inline-block;background:#eef2f8;color:#27538a;border-radius:6px;padding:2px 8px;margin:0 5px 5px 0}.interview-reminder{padding:10px;background:#eef2f8;border-radius:8px}.interview-reminder button{margin-left:8px}[data-region][aria-pressed="true"]{background:#eef2f8;color:#163d70;outline:2px solid #163d70}.urgent,.soon{display:inline-block;padding:2px 8px;border-radius:5px;font-weight:700}.urgent{background:#fce8e8;color:#8c1d24}.soon{background:#fff2c6;color:#624800}.advanced select[multiple]{min-height:6rem;width:100%}.advanced label{min-width:125px;flex:1}.card-actions button{min-height:44px}.note-preview{overflow-wrap:anywhere}.quick-filters button[aria-pressed="true"]{background:#eef2f8;color:#163d70;outline:2px solid #163d70}
+#plan progress{width:100%;accent-color:#163d70}.plan-step{padding:.7rem 0;border-bottom:1px solid #d8e2ee}.plan-step label{display:block}.plan-step input:not([type=checkbox]),.plan-step select,#plan-add input{width:100%}.plan-actions{display:flex;flex-wrap:wrap;gap:.35rem;margin:.35rem 0}.plan-actions button{padding:.35rem .55rem}.urgent+.plan-actions{margin-top:.4rem}#upcoming input{width:100%}.linked-card{outline:3px solid #163d70}#plan-status{white-space:pre-wrap;overflow-wrap:anywhere}.soon{background:#ffe0b9;color:#703700}.pipeline{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:10px;overflow:auto;padding:4px}.pipeline section{min-width:0;background:#e8eef6;border-radius:12px;padding:10px}.pipeline article{padding:12px;overflow-wrap:anywhere}.pipeline article button,.pipeline article input,.pipeline article select{max-width:100%}#funnel progress{width:100%;accent-color:#163d70}#backup-nudge,.accommodation-badge{padding:4px 8px;border-radius:6px;background:#fff2c6;color:#624800}#backup-nudge{align-self:center;font-size:.875rem}.smart-views button[aria-pressed="true"]{background:#eef2f8;color:#163d70;outline:2px solid #163d70}#smart-status{font-size:.875rem}
+</style><link rel="stylesheet" href="studio.css"><main><a class="skip-links" href="#q">Skip to search</a><a class="skip-links" href="#result-count">Skip to results</a><header><div class="backup-actions"><span id="backup-nudge" hidden>Backup due</span><button id="recoverRaw" hidden>Download unreadable data</button><button id="export" type="button">Export Data</button><button id="import" type="button">Import Data</button><input id="backup-file" type="file" accept=".json,application/json" hidden></div><div class="brand">◈ &nbsp; MIS &nbsp; / &nbsp; SUMMER 2027</div>
+<h1>Internship tracker</h1>
+<div id="pulse"></div><div class="launch"><button id="dailyQueue">Today’s actions</button><button id="fitLaunch">Résumé match</button><button id="ranked">✦ &nbsp; Top matches</button><button id="practice">◷ Interview room</button><button id="skillsLab">Skill check</button><a href="#add">＋ Add role</a></div><p class="backup-status" id="backup-status" role="status" hidden></p></header>
+<div id="storageAlert" role="alert" hidden></div><nav aria-label="Page sections"><a href="#roles">Opportunities</a><a href="#plan">Application plan</a><a href="#updates">Updates</a><button id="compareBtn">Compare (0)</button></nav><dialog id="studio" aria-labelledby="studioTitle"><button id="closeStudio">Close ×</button><h2 id="studioTitle"></h2><div id="studioBody"></div></dialog><div class="grid"><section id="roles"><h2>Opportunities</h2><p id="listing-freshness" data-updated="2026-12-06">Listings updated Dec 6, 2026 · Confirm availability on the employer’s site.</p>
+<div id="funnel" class="panel"><div id="funnel-counts" aria-live="polite"></div><label>Weekly application goal <input type="number" id="weekly-goal" min="1" max="100" value="5"></label><p id="weekly-count"></p><progress id="weekly-bar" aria-label="Weekly application goal"></progress></div>
+<div class="fields smart-views" aria-label="Smart views"><button data-smart="week" type="button">Apply This Week</button><button data-smart="verify" type="button">Needs Verification</button><button data-smart="interviews" type="button">Active Interviews</button><button data-smart="favorites" type="button">Favorites</button><button data-smart="" type="button">Clear view</button></div>
+<div class="fields"><label>Search <input id="q" type="search" placeholder="Company, role, skill, or notes"></label><label>View <select id="pipeline-view"><option value="list">List view</option><option value="board">Board view</option></select></label><button type="button" id="reset-view">Reset view</button></div><p><small>Press <kbd>/</kbd> to jump to search. Your filters are remembered in this browser.</small></p><p id="smart-status"></p>
+<details class="panel advanced"><summary id="filter-summary">Filters (0 active)</summary><div class="fields" aria-label="Location shortcuts">
+<button type="button" data-region="priority">NY, PA, OH, IN &amp; Ontario</button>
+<button type="button" data-region="ontario">Ontario</button>
+<button type="button" data-region="austin">Austin area</button>
+<button type="button" data-region="all">Browse all locations</button>
+</div><p>Application progress, notes, and your target dates are saved in this browser.</p><label class="archive-toggle"><input id="show-archived" type="checkbox"> Show archived (hidden) opportunities</label><div class="fields"><label>Location <input id="location-filter" type="search" placeholder="Austin, Chicago, or Remote" list="locations"></label><datalist id="locations"></datalist><label>Posting status <select id="filter"><option>All</option><option selected>Open</option><option>Unavailable</option><option>Deadline passed</option><option>To verify</option></select></label><label>Order <select id="order"><option value="rank">Shortlist order</option><option value="date">Soonest apply-by date</option><option value="deadline">Employer deadline</option></select></label><label>Role type <select id="track"><option value="mis" selected>MIS focus</option><option value="">All role types</option><option>Analytics</option><option>MIS and IT</option><option>Finance</option><option>Operations</option></select></label><label>Tag <select id="tag-filter"></select></label><label><input type="checkbox" id="dated"> Has apply-by date</label></div><div class="fields quick-filters"><button type="button" data-quick="remote">Remote-friendly</button><button type="button" data-quick="mis">Accepts MIS majors</button><button type="button" data-quick="noSponsor">No sponsorship offered</button><button type="button" data-quick="favorite">Favorites</button></div>
+<div class="progress-summary" id="progress-summary" aria-label="Active application progress" role="status"></div><div class="fields">
+<label>Role types <select multiple id="role-types"><option>MIS</option><option>Analytics</option><option>Business Systems</option><option>Data</option><option>IT</option><option>Finance</option><option>Operations</option></select></label>
+<label>Locations <select multiple id="cities"></select></label>
+<label>Work setup <select multiple id="setup"><option>Remote</option><option>Hybrid</option><option>On-site</option><option>Unknown</option></select></label>
+<label>Work authorization <select multiple id="authorization"><option>U.S. citizenship required</option><option>CPT/OPT accepted</option><option>CPT/OPT restricted</option><option>No sponsorship offered</option><option>Unknown</option></select></label>
+<label>Application stage <select multiple id="stages"></select></label>
+<label>Deadline from <input id="deadline-from" type="date"></label><label>Deadline through <input id="deadline-to" type="date"></label>
+<button type="button" id="clear-extra">Clear extra filters</button></div></details>
+<div class="fields"><button type="button" id="undo-status" hidden>Undo last status change</button></div><p id="action-status" role="status" hidden></p><p id="result-count" tabindex="-1" role="status"></p><div id="jobs"></div>
+<details class="panel"><summary>Add an opportunity</summary><form id="add"><label>Paste a posting snippet or link <textarea id="quick-posting" rows="3" placeholder="Company: …&#10;Role: …&#10;Location: …"></textarea></label><button type="button" id="fill-posting">Fill from paste</button><p id="paste-status" role="status"></p><label>Company <input name="company" required></label><label>Role <input name="role" required></label><label>Location <input name="place"></label><label>Summer dates <input name="dates"></label><label>Posting URL <input type="url" name="url" required></label><p><button>Add to tracker</button></p></form></details></section>
+<aside><section id="plan" class="panel"><h2>Application plan</h2><div id="plan-content"></div><form id="plan-add"><label>New step <input name="step" required maxlength="250"></label><button>Add step</button></form><h3>Weekly focus</h3><ul id="action-queue"></ul><ol id="weekly-suggestions"></ol><label>Your priorities <textarea id="weekly-focus" rows="4" placeholder="One priority per line"></textarea></label><a href="https://www.rit.edu/careerservices/student/careerconnect">RIT Career Connect</a></section>
+<section id="updates" class="panel"><h2>Upcoming deadlines</h2><label><input type="checkbox" id="hide-completed-deadlines" checked> Hide applied and archived roles</label><button type="button" id="export-calendar">Add deadlines and interviews to calendar (.ics)</button><p id="calendar-status" role="status"></p><div id="upcoming"></div></section><section class="panel"><h2>Communication preferences</h2><label>Preferred method <select id="communication"><option value="">Choose a method</option><option>Email</option><option>Text</option><option>Video with captions</option><option>Written chat</option></select></label><label><input type="checkbox" id="request-asl"> Include an ASL interpreter request</label><label>Additional preferences <textarea id="access-notes" rows="3"></textarea></label><div class="plan-actions"><button type="button" data-access-template="phone">Copy phone-screen redirect</button><button type="button" id="copy-preferences" data-access-template="interview">Copy interview request</button><button type="button" data-access-template="followup">Copy follow-up</button></div><p><small>Send interview access requests 5–7 business days ahead when possible.</small></p><p id="plan-status" role="status"></p></section><section class="panel"><h2>Updates</h2><p>Posting checks are manual. Open the employer link to confirm availability before applying.</p><ul id="log"></ul></section></aside></div></main>
+<script src="opportunities.js"></script>
+<script src="austin.js"></script>
+<script src="nationwide.js"></script>
+<script src="december.js"></script>
+<script>
+const seed=[["Uline","Business Process Analyst","Pleasant Prairie, WI","12 weeks · Summer 2027","Open","Excel, SQL and finance workflows. Junior standing required.","ASL arrangements unconfirmed.","https://www.uline.jobs/JobDetails?jobid=R268900"],["American Family Insurance","Enterprise Data Intern","Madison, WI","Mid-to-late May–August · 10–14 weeks","Open","SQL and data quality. Python or Java experience requested. Visa sponsorship unavailable.","Interview and workplace accommodation requests: AskHR@AmFam.com","https://careers.amfam.com/jobs/r39527/enterprise-data-intern/"],["Stryker","Data Analytics Intern","Portage, MI","Summer 2027","Unavailable","MIS and Excel match. Employer link unavailable on Nov. 26.","ASL arrangements unconfirmed.","https://careers.stryker.com/summer-2027-internship-data-analytics-michigan/job/18F737828D316240B705F194C0F992FE"],["T-Mobile","Business Intelligence Analyst Intern","New York, NY","11 weeks · Summer 2027","Unavailable","Excel, SQL and dashboard match. Employer link unavailable on Nov. 26.","ApplicantAccommodation@t-mobile.com","https://careers.t-mobile.com/summer-2027-business-intelligence-analyst-internship/job/23620ABFEF4F08862EC622C275F3775D"],["Insero Advisors","Business Analyst Intern","Rochester, NY","June 1–August 31","Deadline passed","Excel and finance research. Handshake listed Nov. 20 as the deadline.","Client call and interview access unconfirmed.","https://app.joinhandshake.com/public/jobs/11719788"]];
+const key='summer-mis-2027-v1';
+let state, originalData, blocked = false;
+const storageAlert = document.querySelector('#storageAlert');
+function issue(message) {
+  storageAlert.hidden = !message;
+  storageAlert.textContent = message;
+}
+function restoreLocal() {
+  state = {entries:{},custom:[],log:[]};
+  try { originalData = localStorage.getItem(key); }
+  catch { issue('Browser storage unavailable. Export your work before closing this tab.'); return; }
+  if (originalData === null) return;
+  try {
+    const data = JSON.parse(originalData);
+    if (!isBackup(data)) throw Error('Invalid data');
+    state = data;
+  } catch {
+    blocked = true;
+    issue('Saved data could not be read. It is protected from changes. Export this session before closing or import a valid backup.');
+    document.querySelector('#recoverRaw').hidden = false;
+  }
+}
+function persist() {
+  if (blocked) return false;
+  try {
+    const json = JSON.stringify(state);
+    if (localStorage.getItem(key) !== (originalData ?? null)) {
+      issue('Another tab changed your tracker. Export this session before reloading to see the other changes.');
+      return false;
+    }
+    localStorage.setItem(key,json);
+    originalData = json;
+    issue('');
+    return true;
+  } catch {
+    issue('Changes are only in this tab. Use Export Data before closing it.');
+    return false;
+  }
+}
+const jobs=document.querySelector('#jobs'), q=document.querySelector('#q'), filter=document.querySelector('#filter'), log=document.querySelector('#log');
+const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=value=>{try{const url=new URL(value);return ['https:','http:'].includes(url.protocol)?url.href:'#'}catch{return '#'}};
+const posting=['Open','To verify','Unavailable','Deadline passed'], progress=['To apply','Preparing','Applied','Assessment','Interview','Offer','Passed'];
+function options(items,value){return items.map(item=>'<option'+(item===value?' selected':'')+'>'+item+'</option>').join('')}
+function save(message){if(message) state.log.unshift(new Date().toLocaleDateString()+' · '+message);if (!state.dirtySince) state.dirtySince = new Date().toISOString(); const stored=persist();renderLog();renderBackupNudge();return stored}
+function renderLog(){log.innerHTML=[...state.log,'Dec. 6 · Added six employer-checked MIS-related roles in Ontario, Ohio and New York.','Nov. 29 · Added 65 employer-listed Summer 2027 opportunities.','Nov. 26 · Uline and American Family still showed Apply. Stryker and T-Mobile links returned unavailable pages.','Nov. 20 · Insero’s listed deadline passed.'].map(item=>'<li>'+escapeHtml(item)+'</li>').join('')}
+function isOverdue(date, now = new Date()) {
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return Boolean(date && date < [now.getFullYear(), month, day].join('-'));
+}
+const showArchived = document.querySelector('#show-archived');
+const summary = document.querySelector('#progress-summary');
+const track = document.querySelector('#track');
+const locationFilter = document.querySelector('#location-filter');
+let region = 'priority';
+// One source of truth for location groups, shared with Résumé match (fit.js).
+const regionTests = {
+  all: () => true,
+  ontario: place => /(?:\bON\b|Ontario|Toronto|Brampton|Mississauga|Ottawa|Waterloo|Markham)/i.test(place),
+  northeast: place => /(?:,\s*(?:NY|PA|OH|IN)\b|\b(?:New York|Pennsylvania|Ohio|Indiana|Buffalo|Rochester|Syracuse|Albany|Malta|Cleveland|Columbus|Cincinnati|Dublin|Westerville|Sidney|Pittsburgh|Philadelphia|Indianapolis|South Bend)\b)/i.test(place),
+  austin: place => /Austin|Taylor, TX|Round Rock/i.test(place),
+  remote: place => /\bremote\b|\bvirtual\b/i.test(place)
+};
+regionTests.priority = place => regionTests.ontario(place) || regionTests.northeast(place);
+function inRegion(place, name) {
+  return (regionTests[name] ?? regionTests.all)(String(place ?? ''));
+}
+function matchesRegion(place) {
+  return inRegion(place, region);
+}
+// True once an employer deadline has passed (honours an 11:59 p.m. Central cutoff).
+function deadlineExpired(deadline, closing) {
+  if (!deadline) return false;
+  if (isOverdue(deadline)) return true;
+  return closing === '11:59 p.m. Central' && Date.now() >= Date.parse(deadline + 'T23:59:00-06:00');
+}
+const locations = [...new Set(listings.map(entry => entry.job[2]))].sort();
+document.querySelector('#locations').innerHTML = locations.map(location =>
+  '<option value="' + escapeHtml(location) + '"></option>').join('');
+const jobsById = new Map(listings.map(listing => [listing.id, listing]));
+function allJobs(custom = state.custom) {
+  return [...listings, ...[...seed, ...custom].map((job, index) => ({id: String(index), job}))];
+}
+function jobById(id) {
+  return jobsById.get(id)?.job ?? [...seed, ...state.custom][id];
+}
+function renderProgress() {
+  const totals = Object.fromEntries(progress.map(stage => [stage, 0]));
+  allJobs().forEach(({id: index}) => {
+    const record = state.entries[index] ?? {};
+    if (record.archived) return;
+    const stage = progress.includes(record.progress) ? record.progress : 'To apply';
+    totals[stage] += 1;
+  });
+  summary.innerHTML = progress.map(stage => '<span>' + stage + ': <strong>' + totals[stage] + '</strong></span>').join('');
+}
+const order = document.querySelector('#order');
+const tagFilter = document.querySelector('#tag-filter');
+const dated = document.querySelector('#dated');
+const tagsFor = record => [...new Set((record.tags ?? '').split(',').map(tag => tag.trim()).filter(Boolean))];
+const extra = Object.fromEntries(['role-types','cities','setup','authorization','stages','deadline-from','deadline-to']
+  .map(id => [id, document.getElementById(id)]));
+extra.cities.innerHTML = locations.map(city => '<option>' + escapeHtml(city) + '</option>').join('');
+extra.stages.innerHTML = options(progress, '');
+const quick = new Set();
+let previousStatus;
+const dateLabel = date => new Intl.DateTimeFormat(undefined, {month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'));
+function today() {
+  const now = new Date();
+  return [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+}
+function daysLeft(date) {
+  return (Date.parse(date) - Date.parse(today())) / 86400000;
+}
+function urgency(date) {
+  const days = daysLeft(date);
+  if (days < 0) return '<span class="urgent">Past due</span>';
+  if (days === 0) return '<span class="urgent">Due today</span>';
+  if (days < 14) return '<span class="' + (days < 7 ? 'urgent' : 'soon') + '">Due ' + (days === 1 ? 'tomorrow' : 'in ' + days + ' days') + '</span>';
+  return '';
+}
+function workFacts(role, place, fit) {
+  const copy = [role,place,fit].join(' ');
+  const setup = [ /\bremote\b|\bvirtual\b/i.test(copy) && 'Remote', /\bhybrid\b/i.test(copy) && 'Hybrid', /\bon[- ]?site\b/i.test(copy) && 'On-site' ].filter(Boolean);
+  const auth = [];
+  if (/citizenship required|U\.S\. citizens only/i.test(fit)) auth.push('U.S. citizenship required');
+  if (/CPT\/OPT accepted/i.test(fit)) auth.push('CPT/OPT accepted');
+  if (/will not assist with obtaining work permission for F-1|CPT\/OPT (?:excluded|restricted)/i.test(fit)) auth.push('CPT/OPT restricted');
+  if (/no visa sponsorship|sponsorship unavailable|does not provide employment-based immigration sponsorship|will not sponsor|cannot sponsor/i.test(fit)) auth.push('No sponsorship offered');
+  return {setup:setup.length?setup:['Unknown'],auth:auth.length?auth:['Unknown'],mis:/MIS explicitly accepted|explicitly lists MIS/i.test(fit)};
+}
+function chosen(id, values) {
+  const selected = [...extra[id].selectedOptions];
+  return !selected.length || selected.some(option => values.includes(option.value));
+}
+function render(){
+  renderProgress();
+  const rows = allJobs().map(row => ({...row, index: row.id, record: state.entries[row.id] ?? {}}));
+  renderDeadlines(rows);
+  renderWorkflow(rows);
+  studioPulse(rows);
+  const selectedTag = tagFilter.value;
+  const tags = [...new Set(rows.flatMap(({record}) => tagsFor(record)))].sort();
+  tagFilter.innerHTML = '<option value="">All tags</option>' + tags.map(tag =>
+    '<option value="' + escapeHtml(tag) + '">' + escapeHtml(tag) + '</option>').join('');
+  if (tags.includes(selectedTag)) tagFilter.value = selectedTag;
+  if (track.value === 'mis' && order.value === 'rank') {
+    const priority = ['dec-2026-0', 'dec-2026-1', 'dec-2026-2', 'dec-2026-3', 'dec-2026-4', 'dec-2026-5', 'austin-0', 'austin-1', 'listed-5', 'listed-13', 'listed-0', 'listed-8', 'listed-6'];
+    const rank = id => priority.includes(id) ? priority.indexOf(id) : priority.length;
+    rows.sort((a,b) => rank(a.id) - rank(b.id));
+  }
+  if (order.value === 'date') rows.sort((a,b) => (a.record.date || '9999').localeCompare(b.record.date || '9999'));
+  if (order.value === 'deadline') rows.sort((a,b) => (a.deadline || '9999').localeCompare(b.deadline || '9999'));
+  rows.sort((a,b) => Number(Boolean(b.record.pinned)) - Number(Boolean(a.record.pinned)));
+  let count=0;
+  jobs.innerHTML=rows.map(({job:[company,role,place,dates,initial,fit,access,url],index:i,record,track:roleType,deadline,closing,checked})=>{
+const linked = linkedOpportunity === i;
+const expired = deadlineExpired(deadline, closing);
+if (!linked && !matchesRegion(place)) return '';
+if (!linked && !place.toLowerCase().includes(locationFilter.value.trim().toLowerCase())) return '';
+const status=record.posting??(expired?'Deadline passed':initial);
+if (!linked && !passesSmart(status, record, deadline)) return '';
+const fitsMIS = ['MIS and IT', 'Analytics'].includes(roleType) || ['0', '1', '2', '3'].includes(i);
+if (!linked && (track.value === 'mis' ? !fitsMIS && Boolean(roleType || Number(i) < seed.length)
+    : track.value && roleType !== track.value)) return '';
+const facts = workFacts(role, place, fit);
+const types = [roleType, facts.mis && 'MIS', roleType === 'MIS and IT' && 'IT', /business systems/i.test(role) && 'Business Systems', /\bdata\b/i.test(role) && 'Data'].filter(Boolean);
+if (roleType === 'MIS and IT') types.push('MIS');
+if (!linked && (!chosen('role-types',types) || !chosen('cities',[place]) || !chosen('setup',facts.setup) ||
+    !chosen('authorization',facts.auth) || !chosen('stages',[record.progress ?? 'To apply']))) return '';
+if (!linked && ((quick.has('remote') && !facts.setup.includes('Remote')) || (quick.has('mis') && !facts.mis) ||
+    (quick.has('noSponsor') && !facts.auth.includes('No sponsorship offered')) ||
+    (quick.has('favorite') && !record.favorite))) return '';
+const from = extra['deadline-from'].value, to = extra['deadline-to'].value;
+if (!linked && (from || to) && ![deadline,record.date].some(date => date && (!from || date >= from) && (!to || date <= to))) return '';
+const lastChecked = record.verified ? ' · You checked ' + escapeHtml(record.verified) : checked ? ' · Checked ' + escapeHtml(checked) : ' · Check date unavailable';
+const notePreview = record.notes?.trim() ? '<p class="note-preview"><strong>Notes</strong> ' + escapeHtml(record.notes.trim().slice(0,160)) + (record.notes.trim().length>160?'…':'')+'</p>' : '';
+const cardActions = '<div class="fields card-actions">' +
+  '<button type="button" data-practice>Practice interview</button><button type="button" data-job-action="copy">Copy link</button>' +
+  '<button type="button" data-job-action="favorite" aria-pressed="'+Boolean(record.favorite)+'">'+(record.favorite?'Favorited':'Favorite')+'</button>' +
+  '<button type="button" data-job-action="pinned" aria-pressed="'+Boolean(record.pinned)+'">'+(record.pinned?'Unpin':'Pin')+'</button>' +
+  (['To apply','Preparing'].includes(record.progress ?? 'To apply')?'<button type="button" data-job-action="apply">Mark as applied</button>':'') +
+  '<button type="button" data-job-action="verify">I verified this today</button></div>';
+const deadlineLabel = deadline ? '<p><strong>Employer deadline</strong> ' + escapeHtml(deadline) + ' · ' + escapeHtml(closing) + ' ' + urgency(deadline) + '</p>' : '';
+const tags = tagsFor(record);
+if (!linked && ((dated.checked && !record.date) || (tagFilter.value && !tags.includes(tagFilter.value)))) return '';
+const badges = tags.map(tag => '<span class="job-tag">' + escapeHtml(tag) + '</span>').join('');
+const reminder = record.progress === 'Interview' && !record.accommodation && state.communication?.asl
+  ? '<p class="interview-reminder">Remember to request an ASL interpreter. <button type="button" data-copy-asl>Copy sample email</button></p>'
+  : '';
+if(!linked && record.archived && !showArchived.checked) return '';
+if(!linked && ((!smartView&&!boardView()&&filter.value!=='All'&&filter.value!==status)||![company,role,place,fit,record.notes].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())))return '';
+if (!linked && boardView() && !pipelineStage(record)) return '';
+count++;return '<article class="'+(status==='Open'?'open':'history')+'" data-index="'+i+'">'+compareControl(i)+'<p class="tag">'+escapeHtml(company)+' · '+escapeHtml(status)+lastChecked+'</p><h3 tabindex="-1">'+escapeHtml(role)+'</h3><p>'+escapeHtml(place)+' · '+escapeHtml(dates)+(roleType?' · '+escapeHtml(roleType):'')+'</p>'+deadlineLabel+'<p>'+escapeHtml(fit)+'</p><p><small>'+escapeHtml(access)+'</small></p>'+badges+notePreview+'<p><a target="_blank" rel="noopener" href="'+escapeHtml(safeUrl(url))+'">'+(initial==='To verify'?'Find role in directory':'Open posting')+'</a></p>'+cardActions+'<div class="fields"><label>My progress <select data-field="progress">'+options(progress,record.progress??'To apply')+'</select></label><label>My apply-by date <input type="date" data-field="date" value="'+escapeHtml(record.date)+'"></label>'+ (record.date?urgency(record.date):'')+'</div>'+reminder+opportunityExtras(record)+'<details><summary>Notes and posting status</summary><label>Posting status <select data-field="posting">'+options(posting,status)+'</select></label><label>Tags (comma separated) <input data-field="tags" value="'+escapeHtml(record.tags)+'" placeholder="Hybrid, High priority"></label><label>Date applied <input type="date" data-field="appliedOn" value="'+escapeHtml(record.appliedOn)+'"></label><label>Résumé version <input data-field="resumeVersion" value="'+escapeHtml(record.resumeVersion)+'"></label><label>Recruiter / RIT alumni contact <input data-field="recruiter" value="'+escapeHtml(record.recruiter)+'"></label><label>Notes <textarea data-field="notes" rows="6">'+escapeHtml(record.notes)+'</textarea></label></details><button class="archive-action" type="button" data-archive>'+(record.archived?'Restore opportunity':'Hide this opportunity')+'</button></article>'}).join('');if(boardView() && !linkedOpportunity) arrangeBoard(); document.querySelector('#result-count').textContent = count + (count === 1 ? ' opportunity' : ' opportunities');linkedOpportunity = '';if(!count)jobs.textContent='No matching opportunities. Try clearing extra filters, browsing all locations, or changing the posting status.'}
+let notesTimer;
+const fileInput = document.querySelector('#backup-file');
+const backupStatus = document.querySelector('#backup-status');
+function report(message) {
+  backupStatus.hidden = false;
+  backupStatus.textContent = message;
+}
+function flushNotes() {
+  if (notesTimer === undefined) return;
+  clearTimeout(notesTimer);
+  notesTimer = undefined;
+  try { save(); } catch { report('Notes could not be saved in this browser. Export Data to keep a copy.'); }
+}
+jobs.addEventListener('input', event => {
+  const input = event.target;
+  if (input.dataset.field !== 'notes') return;
+  const id = input.closest('article').dataset.index;
+  const record = state.entries[id] ??= {};
+  record.notes = input.value;
+  clearTimeout(notesTimer);
+  notesTimer = setTimeout(flushNotes, 800);
+});
+window.addEventListener('pagehide', flushNotes);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) flushNotes();
+});
+jobs.addEventListener('change', event => {
+  const el = event.target, field = el.dataset.field;
+  if (!field || field === 'notes') return;
+  if (['interviewDate','accommodation'].includes(field) && !el.closest('article')) return;
+  const card = el.closest('article');
+  const id = card.dataset.index;
+  const record = state.entries[id] ??= {};
+  if (field === 'progress' || field === 'posting') rememberStatus(id, field, record[field]);
+  record[field] = el.type === 'checkbox' ? el.checked : el.value;
+  if (field === 'progress' && el.value === 'Applied') record.appliedOn ||= today();
+  const name = jobById(id)[0];
+  const labels={date:'Apply-by date',appliedOn:'Date applied',accommodation:'Accommodation',interviewDate:'Interview date',tags:'Tags',resumeVersion:'Résumé version',recruiter:'Recruiter contact'};
+  save(name + ' · ' + (labels[field] ? labels[field] + ' updated' : el.value));
+  if (['posting', 'progress', 'tags', 'date', 'interviewDate', 'accommodation', 'appliedOn'].includes(field)) {
+    const expanded = card.querySelector('details').open;
+    render();
+    const updated = jobs.querySelector('[data-index="' + id + '"]');
+    if (updated) {
+      const details = updated.querySelector('details');
+      if (details) details.open = expanded;
+      (updated.querySelector('[data-field="' + field + '"]') ?? updated.querySelector('h3')).focus();
+    } else { document.querySelector('#result-count').focus(); }
+  }
+});
+[showArchived, order, tagFilter, dated, track].forEach(control => control.addEventListener('change', render));
+jobs.addEventListener('click', async event => {
+  const button = event.target.closest('[data-copy-asl]');
+  if (!button) return;
+  const index = button.closest('article').dataset.index;
+  const [company, role] = jobById(index);
+  const status = document.querySelector('#action-status');
+  const draft = 'Subject: ASL interpreter request for my interview\n\nHello ' + company +
+    ' recruiting team,\n\nThank you for inviting me to interview for the ' + role +
+    ' position. Could you please arrange an American Sign Language (ASL) interpreter for the interview? Please let me know if you need any details to make the arrangements.\n\nThank you,\n[Your name]';
+  try {
+    await navigator.clipboard.writeText(draft);
+    status.textContent = 'ASL interview request copied.';
+  } catch {
+    status.textContent = draft;
+    status.style.whiteSpace = 'pre-wrap';
+  }
+  status.hidden = false;
+});
+jobs.addEventListener('click', event => {
+  const button = event.target.closest('button[data-archive]');
+  if (!button) return;
+  const id = button.closest('article').dataset.index;
+  const record = state.entries[id] ??= {};
+  record.archived = !record.archived;
+  const company = jobById(id)[0];
+  save(company + (record.archived ? ' archived' : ' restored'));
+  render();
+  (jobs.querySelector('[data-index="' + id + '"] [data-archive]') ?? showArchived).focus();
+});
+function downloadBackup(data, filename) {
+  const url = URL.createObjectURL(new Blob([data], {type:'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+document.querySelector('#recoverRaw').onclick = () => downloadBackup(originalData,'tracker-original.json');
+document.querySelector('#export').addEventListener('click', () => {
+  flushNotes();
+  try {
+    const copy = {...state};
+    delete copy.dirtySince;
+    downloadBackup(JSON.stringify(copy,null,2), 'summer-mis-2027-'+today()+'.json');
+    delete state.dirtySince;
+    persist();
+    renderBackupNudge();
+    report('Backup download requested. Check your downloads before closing.');
+  } catch { report('Download unavailable. Keep this tab open and try again.'); }
+});
+document.querySelector('#import').addEventListener('click', () => fileInput.click());
+function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+function validEntry(field, value) {
+  if (['archived','favorite','pinned','accommodation'].includes(field)) return typeof value==='boolean';
+  if (typeof value !== 'string') return false;
+  if (['date','interviewDate','appliedOn','verified'].includes(field) && value) {
+    const stamp=Date.parse(value);
+    return /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(stamp) && new Date(stamp).toISOString().slice(0,10)===value;
+  }
+  if (field==='progress') return progress.includes(value);
+  if (field==='posting') return posting.includes(value);
+  return true;
+}
+function isBackup(value) {
+  if (!isRecord(value) || !validPlanBackup(value) || !isRecord(value.entries) ||
+      !Array.isArray(value.custom) || !Array.isArray(value.log)) return false;
+  return value.custom.every(row => Array.isArray(row) && row.length === 8 &&
+      row.every(cell => typeof cell === 'string') && posting.includes(row[4])) &&
+    value.log.every(item => typeof item === 'string') &&
+    Object.entries(value.entries).every(([id, record]) =>
+      (jobsById.has(id) || (/^(0|[1-9][0-9]*)$/.test(id) && Number(id) < seed.length + value.custom.length)) &&
+      isRecord(record) && Object.entries(record).every(([field, value]) =>
+        validEntry(field,value)));
+}
+fileInput.addEventListener('change', async () => {
+  const file = fileInput.files[0];
+  fileInput.value = '';
+  if (!file) return;
+  try {
+    const restored = JSON.parse(await file.text());
+    if (!isBackup(restored)) throw new Error('Invalid tracker backup.');
+    flushNotes();
+    const summary = Object.keys(restored.entries).length + ' role records and ' + restored.custom.length + ' custom roles';
+    if (!window.confirm('Import ' + summary + '? This replaces your tracker in this browser. Export your current data first if you want to keep it.')) return;
+    const json=JSON.stringify(restored);
+    localStorage.setItem(key,json);
+    originalData=json;
+    blocked=false;
+    issue('');
+    document.querySelector('#recoverRaw').hidden=true;
+    picked.clear();
+    syncPicked();
+    clearTimeout(notesTimer);
+    notesTimer = undefined;
+    state = restored;
+
+    renderPlan();
+    previousStatus = undefined;
+    document.querySelector('#undo-status').hidden = true;
+    q.value = '';
+    filter.value = 'All';
+    render();
+    renderLog();
+    report('Backup restored.');
+  } catch {
+    report('Could not restore this file. Choose a valid tracker backup and check that browser storage is available.');
+  }
+});
+function postingKey(url) {
+  if (safeUrl(url)==='#') return '';
+  const u=new URL(url);
+  for (const name of [...u.searchParams.keys()]) if (/^(utm_|gclid$|fbclid$)/i.test(name)) u.searchParams.delete(name);
+  u.searchParams.sort();
+  return u.hostname.toLowerCase()+u.pathname.replace(/\/$/,'')+u.search+u.hash;
+}
+document.querySelector('#add').addEventListener('submit',event=>{
+  event.preventDefault();
+  const form=event.target, data=new FormData(form), status=document.querySelector('#paste-status');
+  const read=name=>String(data.get(name)||'').trim();
+  const company=read('company'), role=read('role'), url=read('url');
+  if (!company || !role || !postingKey(url)) {
+    status.textContent='Enter a company, role and a posting URL starting with https:// or http://.';
+    form.elements[!company?'company':!role?'role':'url'].focus();
+    return;
+  }
+  const existing=allJobs().find(row=>postingKey(row.job[7])===postingKey(url));
+  if (existing && !confirm('This link already appears for '+existing.job[0]+' · '+existing.job[1]+'. Add a separate role anyway? Cancel to see the existing role.')) {
+    showJob(existing.id);
+    return;
+  }
+  const id=String(seed.length+state.custom.length);
+  state.custom.push([company,role,read('place')||'Location unconfirmed',read('dates')||'Dates unconfirmed','To verify','','Accessibility unconfirmed.',url]);
+  save(company+' added');
+  form.reset();
+  status.textContent='Added '+company+'. Check the employer source and update posting status.';
+  renderPlan();
+  showJob(id);
+});
+const regionButtons = [...document.querySelectorAll('[data-region]')];
+function selectRegion(value) {
+  region = value;
+  regionButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.region === region)));
+}
+regionButtons.forEach(button => button.addEventListener('click', () => {
+  selectRegion(button.dataset.region);
+  q.value = '';
+  locationFilter.value = '';
+  filter.value = region === 'all' ? 'All' : 'Open';
+  render();
+}));
+selectRegion(region);
+const undo = document.querySelector('#undo-status');
+function rememberStatus(id, field, value) {
+  previousStatus = {id,field,value,appliedOn:state.entries[id]?.appliedOn};
+  undo.hidden = false;
+}
+undo.addEventListener('click', () => {
+  if (!previousStatus) return;
+  const {id,field,value} = previousStatus;
+  if (value === undefined) delete state.entries[id][field];
+  else state.entries[id][field] = value;
+  if (field === 'progress') {
+    if (previousStatus.appliedOn === undefined) delete state.entries[id].appliedOn;
+    else state.entries[id].appliedOn = previousStatus.appliedOn;
+  }
+  previousStatus = undefined;
+  save(jobById(id)[0] + ' · Status change undone');
+  render();
+  document.querySelector('#result-count').setAttribute('tabindex','-1');
+  document.querySelector('#result-count').focus();
+  undo.hidden = true;
+});
+const extraControls = Object.values(extra);
+extraControls.forEach(control => control.addEventListener('change', () => {
+  if (control === extra.cities && control.selectedOptions.length) selectRegion('all');
+  render();
+}));
+const quickButtons = [...document.querySelectorAll('[data-quick]')];
+quickButtons.forEach(button => {
+  button.setAttribute('aria-pressed','false');
+  button.addEventListener('click', () => {
+    const name = button.dataset.quick;
+    if (quick.has(name)) quick.delete(name);
+    else quick.add(name);
+    button.setAttribute('aria-pressed',String(quick.has(name)));
+    render();
+  });
+});
+document.querySelector('#clear-extra').addEventListener('click', () => {
+  extraControls.forEach(control => {control.value='';});
+  quick.clear();
+  quickButtons.forEach(button => button.setAttribute('aria-pressed','false'));
+  render();
+});
+jobs.addEventListener('click', async event => {
+  const button = event.target.closest('[data-job-action]');
+  if (!button) return;
+  const id = button.closest('article').dataset.index;
+  const action = button.dataset.jobAction;
+  const job = jobById(id);
+  const status = document.querySelector('#action-status');
+  if (action === 'copy') {
+    try { await navigator.clipboard.writeText(safeUrl(job[7])); status.textContent = 'Link copied.'; }
+    catch { status.textContent = safeUrl(job[7]); }
+    status.hidden = false;
+    return;
+  }
+  const record = state.entries[id] ??= {};
+  if (action === 'apply') {
+    rememberStatus(id,'progress',record.progress);
+    record.progress = 'Applied';
+    record.appliedOn ||= today();
+    status.textContent = job[0] + ' marked as applied.';
+  } else if (action === 'verify') {
+    record.verified = today();
+    status.textContent = 'Check date updated. Use Posting status to record availability.';
+  } else {
+    record[action] = !record[action];
+    status.textContent = job[0] + ' · ' + (action === 'pinned' ? (record[action]?'Pinned':'Unpinned') : (record[action]?'Favorited':'Removed from favorites'));
+  }
+  status.hidden = false;
+  save(status.textContent);
+  render();
+  const target = jobs.querySelector('[data-index="' + id + '"] [data-job-action="' + action + '"]');
+  (target ?? (action === 'apply' ? undo : document.querySelector('#result-count'))).focus();
+});
+locationFilter.addEventListener('input', () => { selectRegion('all'); render(); });q.addEventListener('input',render);filter.addEventListener('change',render);
+
+// --- Upgrade: data integrity check -------------------------------------------
+(() => {
+  const seen = new Set(), dupes = [];
+  listings.forEach(({id}) => seen.has(id) ? dupes.push(id) : seen.add(id));
+  if (dupes.length) console.warn('Duplicate listing ids (later entries are hidden in lookups):', dupes);
+})();
+
+// --- Upgrade: listing freshness ----------------------------------------------
+(() => {
+  const note = document.querySelector('#listing-freshness');
+  const days = Math.floor(daysLeft(note.dataset.updated) * -1);
+  if (days > 7) {
+    note.insertAdjacentHTML('beforeend', ' <span class="soon">Listings last refreshed ' + days +
+      ' days ago. Use “I verified this today” on each card after checking it.</span>');
+  }
+})();
+
+// --- Upgrade: remember filters between visits --------------------------------
+const viewKey = 'summer-mis-2027-view';
+const viewControls = {q, filter, order, track, location: locationFilter};
+function readView() {
+  return {
+    ...Object.fromEntries(Object.entries(viewControls).map(([name, control]) => [name, control.value])),
+    archived: showArchived.checked, region
+  };
+}
+function saveView() {
+  try { localStorage.setItem(viewKey, JSON.stringify(readView())); } catch { /* storage unavailable: view stays per-tab */ }
+}
+function restoreView() {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(viewKey) ?? 'null'); } catch { return; }
+  if (!isRecord(saved)) return;
+  Object.entries(viewControls).forEach(([name, control]) => {
+    const value = saved[name];
+    if (typeof value !== 'string') return;
+    if (control.tagName === 'SELECT' && ![...control.options].some(option => option.value === value)) return;
+    control.value = value;
+  });
+  if (typeof saved.archived === 'boolean') showArchived.checked = saved.archived;
+  if (typeof saved.region === 'string' && regionButtons.some(button => button.dataset.region === saved.region)) selectRegion(saved.region);
+}
+restoreView();
+['input', 'change'].forEach(type => document.addEventListener(type, event => {
+  if (Object.values(viewControls).includes(event.target) || event.target === showArchived) saveView();
+}));
+regionButtons.forEach(button => button.addEventListener('click', saveView));
+document.querySelector('#reset-view').addEventListener('click', () => {
+  q.value = ''; filter.value = 'Open'; order.value = 'rank'; track.value = 'mis';
+  locationFilter.value = ''; showArchived.checked = false;
+  selectRegion('priority');
+  document.querySelector('#clear-extra').click(); // clears extra + quick filters and re-renders
+  saveView();
+  document.querySelector('#result-count').focus();
+});
+
+// --- Upgrade: "/" jumps to search --------------------------------------------
+document.addEventListener('keydown', event => {
+  if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+  const target = event.target;
+  if (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) || document.querySelector('dialog[open]')) return;
+  event.preventDefault();
+  q.focus();
+  q.select();
+});
+
+// --- Upgrade: warn as soon as another tab edits the tracker ------------------
+window.addEventListener('storage', event => {
+  if (event.key === key && event.newValue !== (originalData ?? null)) {
+    issue('Another tab changed your tracker. Export this session before reloading to see the other changes.');
+  }
+});
+</script><script src="workflow.js"></script><script src="studio.js"></script><script src="plan.js"></script><script src="room.js"></script><script src="fit.js"></script><script src="queue.js"></script></html>
